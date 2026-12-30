@@ -45,12 +45,6 @@ public class UserController {
         return ResponseEntity.notFound().build();
     }
 
-    // @PostMapping
-    // public ResponseEntity<User> addUser(@RequestBody User user) {
-    //     User newuser = userService.addUser(user);
-    //     if(newuser!=null)   return ResponseEntity.status(HttpStatus.CREATED).body(newuser);
-    //     return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
-    // }
     @PostMapping
     public ResponseEntity<User> addUser(@RequestBody User user) {
         User savedUser = userService.addUser(user);

@@ -28,7 +28,7 @@ public class UserService {
                 return user;
             }
         }
-        return null;
+        throw new RuntimeException("User not found with id: " + id);
     }
 
     public User addUser(User user) {
