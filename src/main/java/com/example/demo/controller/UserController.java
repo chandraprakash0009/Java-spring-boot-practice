@@ -39,10 +39,7 @@ public class UserController {
     @GetMapping("/{id}")
     public ResponseEntity<User> getUserById(@PathVariable int id) {
         User user = userService.getUserById(id);
-        if (user != null) {
-            return ResponseEntity.ok(user);
-        }
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(user);
     }
 
     @PostMapping
@@ -54,20 +51,16 @@ public class UserController {
     @PatchMapping("/{id}")
     public ResponseEntity<User> patchUser( @PathVariable int id, @RequestBody User user) {
         User updatedUser = userService.patchUser(id, user);
-        if (updatedUser != null) {
-            return ResponseEntity.ok(updatedUser);
-        }
-        return ResponseEntity.notFound().build();
+        // below function will not return OK in case of exception
+        return ResponseEntity.ok(updatedUser);
     }
 
     // delete by id
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteUser(@PathVariable int id) {
-        boolean deleted = userService.deleteUser(id);
-        if (deleted) {
-            return ResponseEntity.status(HttpStatus.OK).body("deleted");
-        }
-        return ResponseEntity.notFound().build();
+    public ResponseEntity<Void> deleteUser(@PathVariable int id) {
+        userService.deleteUser(id);
+        // below will function will not return any message in case of success while it will also handle exception case
+        return ResponseEntity.noContent().build();
     }
 
     // delete multiple user by id
@@ -86,9 +79,7 @@ public class UserController {
     @PutMapping("/{id}")
     public ResponseEntity<User> updateUser( @PathVariable int id, @RequestBody User user) {
         User updatedUser = userService.updateUser(id, user);
-        if (updatedUser != null) {
-            return ResponseEntity.ok(updatedUser);
-        }
-        return ResponseEntity.notFound().build();
+        // the below method will handle both - exception and success
+        return ResponseEntity.ok(updatedUser);
     }
 }

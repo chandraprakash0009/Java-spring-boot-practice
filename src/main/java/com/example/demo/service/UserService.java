@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.example.demo.exception.UserNotFoundException;
 import com.example.demo.model.User;
 
 @Service
@@ -18,24 +19,28 @@ public class UserService {
         users.add(new User(103, "Priya", "priya@gmail.com"));
     }
 
+    // GET find all users
     public List<User> getAllUsers() {
         return users;
     }
 
+    // GET find user with specific ID
     public User getUserById(int id) {
         for (User user : users) {
             if (user.getId() == id) {
                 return user;
             }
         }
-        throw new RuntimeException("User not found with id: " + id);
+        throw new UserNotFoundException("User not found with id: " + id);
     }
 
+    // POST add new user
     public User addUser(User user) {
         users.add(user);
         return user;
     }
 
+    // PATCH some details of specific user
     public User patchUser(int id, User updatedUser){
         for(User curUser : users){
             if(curUser.getId()==id){
@@ -44,26 +49,25 @@ public class UserService {
                 return curUser;
             }
         }
-        return null;
+        throw new UserNotFoundException("User not found with id: " + id);
     }
 
-    public boolean deleteUser(int id) {
-        for (User user : users) {
-            if (user.getId() == id) {
-                users.remove(user);
-                return true;
-            }
+    // delete user by ID
+    public void deleteUser(int id) {
+        boolean deleted = users.removeIf(user -> user.getId() == id);
+        if (!deleted) {
+            throw new UserNotFoundException("User not found with id: " + id);
         }
-        return false;
     }
 
-    // delete multiple use simulataneously
+    // delete multiple user simulataneously using list of ID
     public int deleteMultipleUsers(List<Integer> ids) {
         int originalSize = users.size();
         users.removeIf(user -> ids.contains(user.getId()));
         return originalSize - users.size();
     }
 
+    // PUT entire details of existing user
     public User updateUser(int id, User updatedUser) {
         for (int i = 0; i < users.size(); i++) {
             if (users.get(i).getId() == id) {
@@ -71,6 +75,6 @@ public class UserService {
                 return updatedUser;
             }
         }
-        return null;
+        throw new UserNotFoundException("User not found with id: " + id);
     }
 }
