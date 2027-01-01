@@ -37,7 +37,7 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<User> getUserById(@PathVariable int id) {
+    public ResponseEntity<?> getUserById(@PathVariable int id) {
         User user = userService.getUserById(id);
         return ResponseEntity.ok(user);
     }
@@ -82,4 +82,5 @@ public class UserController {
         // the below method will handle both - exception and success
         return ResponseEntity.ok(updatedUser);
     }
+
 }
