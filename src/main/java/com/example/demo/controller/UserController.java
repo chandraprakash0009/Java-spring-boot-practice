@@ -83,4 +83,9 @@ public class UserController {
         return ResponseEntity.ok(updatedUser);
     }
 
+    // temporary function just for the purpose of testing
+    @GetMapping("/test-error")
+    public String testError() {
+        throw new RuntimeException("Testing global exception handler");
+    }
 }
