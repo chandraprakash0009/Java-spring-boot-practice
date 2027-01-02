@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.demo.dto.UserPatchRequest;
+import com.example.demo.dto.UserRequest;
 import com.example.demo.model.User;
 import com.example.demo.service.UserService;
 
@@ -33,6 +35,7 @@ public class UserController {
         this.userService = userService;
     }
 
+    // GET 
     @GetMapping
     public ResponseEntity<List<User>> getAllUsers() {
         return ResponseEntity.ok(userService.getAllUsers());
@@ -44,20 +47,33 @@ public class UserController {
         return ResponseEntity.ok(user);
     }
 
+    // POST
     @PostMapping
-    public ResponseEntity<User> addUser(@Valid @RequestBody User user) {
+    public ResponseEntity<User> addUser(
+            @Valid @RequestBody UserRequest userRequest) {
+
+        User user = new User();
+        user.setName(userRequest.getName());
+        user.setEmail(userRequest.getEmail());
+
         User savedUser = userService.addUser(user);
-        return ResponseEntity.created(URI.create("/users/" + savedUser.getId())).body(savedUser);
+
+        return ResponseEntity
+                .created(URI.create("/users/" + savedUser.getId()))
+                .body(savedUser);
     }
 
+    // PATCH
     @PatchMapping("/{id}")
-    public ResponseEntity<User> patchUser( @PathVariable int id, @RequestBody User user) {
+    public ResponseEntity<User> patchUser(@PathVariable int id, @Valid @RequestBody UserPatchRequest userPatchRequest) {
+        User user = new User();
+        user.setName(userPatchRequest.getName());
+        user.setEmail(userPatchRequest.getEmail());
         User updatedUser = userService.patchUser(id, user);
-        // below function will not return OK in case of exception
         return ResponseEntity.ok(updatedUser);
     }
 
-    // delete by id
+    // DELETE
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteUser(@PathVariable int id) {
         userService.deleteUser(id);
@@ -78,16 +94,19 @@ public class UserController {
         return ResponseEntity.ok(deleted + " users deleted successfully");
     }
 
+    // PUT
     @PutMapping("/{id}")
-    public ResponseEntity<User> updateUser( @PathVariable int id, @RequestBody User user) {
+    public ResponseEntity<User> updateUser( @PathVariable int id, @Valid @RequestBody UserRequest userRequest) {
+        User user = new User();
+        user.setName(userRequest.getName());
+        user.setEmail(userRequest.getEmail());
         User updatedUser = userService.updateUser(id, user);
-        // the below method will handle both - exception and success
         return ResponseEntity.ok(updatedUser);
     }
 
     // temporary function just for the purpose of testing
     @GetMapping("/test-error")
     public String testError() {
-        throw new RuntimeException("Testing global exception handler");
+        throw new RuntimeException("Something went wrong on the server while Testing global exception handler");
     }
 }

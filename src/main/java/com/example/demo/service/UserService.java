@@ -19,6 +19,14 @@ public class UserService {
         users.add(new User(103, "Priya", "priya@gmail.com"));
     }
 
+    // function to generate user id dynamically
+    private int generateUserId() {
+        return users.stream()
+                .mapToInt(User::getId)
+                .max()
+                .orElse(100) + 1;
+    }
+
     // GET find all users
     public List<User> getAllUsers() {
         return users;
@@ -34,18 +42,24 @@ public class UserService {
         throw new UserNotFoundException("User not found with id: " + id);
     }
 
-    // POST add new user
     public User addUser(User user) {
+
+        user.setId(generateUserId());
         users.add(user);
+
         return user;
     }
 
     // PATCH some details of specific user
-    public User patchUser(int id, User updatedUser){
-        for(User curUser : users){
-            if(curUser.getId()==id){
-                if (updatedUser.getName() != null) curUser.setName(updatedUser.getName());
-                if (updatedUser.getEmail() != null) curUser.setEmail(updatedUser.getEmail());
+    public User patchUser(int id, User updatedUser) {
+        for (User curUser : users) {
+            if (curUser.getId() == id) {
+                if (updatedUser.getName() != null) {
+                    curUser.setName(updatedUser.getName());
+                }
+                if (updatedUser.getEmail() != null) {
+                    curUser.setEmail(updatedUser.getEmail());
+                }
                 return curUser;
             }
         }

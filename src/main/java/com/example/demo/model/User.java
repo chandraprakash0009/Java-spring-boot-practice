@@ -1,15 +1,22 @@
 package com.example.demo.model;
 
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 public class User {
+    @Positive(message = "ID must be a positive number")
     @NotNull(message="ID cannot be empty")
+    @Min(100)
+    @Max(99999)
     private int id;
 
-    @NotEmpty(message="Name cannot be empty")
+    @NotBlank(message="Name cannot be empty")
+    @Size(min=3, max=50, message="Name must contain between 3 and 30 characters")
     private String name;
 
     @NotBlank(message="Email cannot be empty")
