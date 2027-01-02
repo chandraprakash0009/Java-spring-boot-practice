@@ -84,7 +84,7 @@ public class GlobalExceptionHandler {
                 .body(error);
     }
 
-
+    // if any problem occur in parsing()
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> handleInvalidJson(
             HttpMessageNotReadableException ex,
